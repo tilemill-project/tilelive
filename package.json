@@ -1,6 +1,6 @@
 {
     "name": "tilelive",
-    "version": "5.14.0",
+    "version": "5.14.1",
     "main": "./lib/tilelive.js",
     "description": "Frontend for various tile backends, mapnik and mbtiles",
     "url": "http://github.com/tilemill-project/tilelive.js",
@@ -45,7 +45,7 @@
         "tilelive-copy": "./bin/copy"
     },
     "engines": {
-        "node": ">= 0.6.0 < 0.11.0"
+        "node": ">=20"
     },
     "scripts": {
         "test": "mocha -R spec -t 10000"

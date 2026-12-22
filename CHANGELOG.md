@@ -1,3 +1,10 @@
+## 5.14.1
+
+* Updated the `engines` field (was still `>= 0.6.0 < 0.11.0`, stale since the
+  Node 8 era) to reflect what's actually required now, since it was
+  triggering a spurious npm EBADENGINE warning on every install despite
+  tilelive working fine on current Node.
+
 ## 5.14.0
 
 * Forked this into the tilemill-project from florianf's version.
