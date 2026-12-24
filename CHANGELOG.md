@@ -1,3 +1,10 @@
+## Unreleased
+
+* Fixed copies crashing after one minute on current Node, when the periodic
+  job state was written without a callback.
+* Fixed `tilelive-copy` crashing on its first progress report, since `util.print`
+  no longer exists.
+
 ## 5.14.1
 
 * Updated the `engines` field (was still `>= 0.6.0 < 0.11.0`, stale since the

@@ -84,7 +84,7 @@ task.start(function(err) {
 function report(stats) {
     var progress = stats.processed / stats.total;
     var remaining = timeRemaining(progress, task.started);
-    util.print(util.format('\r\033[K[%s] %s%% %s/%s @ %s/s | ✓ %s ■ %s □ %s ✕ %s | %s left',
+    process.stdout.write(util.format('\r\033[K[%s] %s%% %s/%s @ %s/s | ✓ %s ■ %s □ %s ✕ %s | %s left',
         pad(formatDuration(stats.date - task.started), 4, true),
         pad(((progress || 0) * 100).toFixed(4), 8, true),
         pad(formatNumber(stats.processed),6,true),
