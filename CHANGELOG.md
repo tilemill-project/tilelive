@@ -1,3 +1,12 @@
+## 5.14.2
+
+* Fixed `CopyTask`'s periodic state autosave (`lib/copytask.js`, used during
+  exports) crashing the process on current Node. It called `fs.writeFile`
+  with no callback, which older Node tolerated but current Node rejects
+  with `TypeError [ERR_INVALID_ARG_TYPE]`, thrown from inside a `setInterval`
+  with nothing to catch it. Only affects jobs that run long enough for the
+  60-second autosave to actually fire.
+
 ## 5.14.1
 
 * Updated the `engines` field (was still `>= 0.6.0 < 0.11.0`, stale since the
