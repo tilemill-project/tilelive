@@ -1,9 +1,16 @@
 ## Unreleased
 
-* Fixed copies crashing after one minute on current Node, when the periodic
-  job state was written without a callback.
 * Fixed `tilelive-copy` crashing on its first progress report, since `util.print`
   no longer exists.
+
+## 5.14.2
+
+* Fixed `CopyTask`'s periodic state autosave (`lib/copytask.js`, used during
+  exports) crashing the process on current Node. It called `fs.writeFile`
+  with no callback, which older Node tolerated but current Node rejects
+  with `TypeError [ERR_INVALID_ARG_TYPE]`, thrown from inside a `setInterval`
+  with nothing to catch it. Only affects jobs that run long enough for the
+  60-second autosave to actually fire.
 
 ## 5.14.1
 
