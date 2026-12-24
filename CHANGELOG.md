@@ -1,3 +1,8 @@
+## Unreleased
+
+* Fixed `tilelive-copy` crashing on its first progress report, since `util.print`
+  no longer exists.
+
 ## 5.14.2
 
 * Fixed `CopyTask`'s periodic state autosave (`lib/copytask.js`, used during
